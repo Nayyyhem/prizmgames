@@ -175,6 +175,7 @@
   .sw.circle { border-radius: 999px; }
   .sw.free { border-radius: 20px 3px 20px 3px; }
   .sw.octagon { border-radius: 0; clip-path: polygon(15px 0, 37px 0, 52px 15px, 52px 37px, 37px 52px, 15px 52px, 0 37px, 0 15px); }
+  .sw.percorner { border-radius: 0 14px 0 14px; clip-path: polygon(15px 0, 52px 0, 52px 37px, 37px 52px, 0 52px, 0 15px); }
   .sw.squircle {
     border-radius: 0;
     clip-path: polygon(14px 0, 38px 0, 46.7px .5px, 49.8px 2.2px, 51.5px 5.3px, 52px 14px,
@@ -194,6 +195,7 @@
   .sw.innershadow { box-shadow: inset 4px 4px 8px rgba(20, 24, 33, .65); }
   .sw.glow { box-shadow: 0 0 13px 4px rgba(109, 74, 255, .75); }
   .sw.outline { box-shadow: 0 0 0 3px #6d4aff; }
+  .sw.edgesoft { filter: blur(3px); }
   .sw.bevel { box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .6), inset -2px -2px 3px rgba(20, 24, 33, .55); }
   .sw.bevel-in { box-shadow: inset -2px -2px 3px rgba(255, 255, 255, .6), inset 2px 2px 3px rgba(20, 24, 33, .55); }
   /* texture + blur: a patterned child inside a clipped box */
@@ -253,7 +255,7 @@
 
 <header class="doc">
   <h1>UI Shapes</h1>
-  <div class="sub"><span class="badge">v1.5.1</span> Manual</div>
+  <div class="sub"><span class="badge">v1.6.0</span> Manual</div>
 </header>
 
 <p class="lede">One component for Unity UI. Add a <code>UIShape</code> to any UI element and you get rounded, squircle, octagonal or slanted shapes with fill, gradients, textures, drop shadow, inner shadow, glow, outline, bevel and background blur, plus soft masking, progress wipes and per-state button styling. No sprites, no 9-slices, no render textures. Everything stays crisp at any resolution.</p>
@@ -281,6 +283,7 @@
         <li><a href="#dropshadow">Drop Shadow</a></li>
         <li><a href="#innershadow">Inner Shadow</a></li>
         <li><a href="#glow">Glow</a></li>
+        <li><a href="#edgesoftness">Edge Softness</a></li>
         <li><a href="#outline">Outline</a></li>
         <li><a href="#bevel">Bevel</a></li>
         <li><a href="#blur">Background Blur</a></li>
@@ -299,12 +302,14 @@
         <li><a href="#events">Events</a></li>
         <li><a href="#sound">Sound</a></li>
         <li><a href="#text">Text Transitions</a></li>
+        <li><a href="#customstates">Custom States</a></li>
       </ul>
     </li>
     <li class="part-group">
       <a href="#advanced"><span class="n">4</span>Advanced</a>
       <ul>
         <li><a href="#styles">Reusable Styles</a></li>
+        <li><a href="#copypaste">Copy and Paste</a></li>
         <li><a href="#animation">Animation &amp; Scripting</a></li>
         <li><a href="#performance">Performance &amp; Platforms</a></li>
         <li><a href="#upm">UPM Package</a></li>
@@ -359,7 +364,7 @@
 <p>To turn a shape you've already styled into a control instead, click <strong>Add...</strong> next to <strong>Selectable</strong> and pick from the same list. Your shape becomes the control's background, and any parts it needs are created inside it. Scroll View isn't offered there, since a scrolling area has no states to drive.</p>
 
 <h3 id="inspector">Using the Inspector</h3>
-<p>Each effect is a collapsible module, styled like Unity's Particle System. <strong>The checkbox in the module header is the on/off switch</strong>, and clicking the bar expands the settings. A module you expand while it's off shows its settings read-only. A module with nothing to switch off, such as Shape or Masking, shows an icon in place of the checkbox.</p>
+<p>Each effect is a collapsible module, styled like Unity's Particle System. <strong>The checkbox in the module header is the on/off switch</strong>, and clicking the bar expands the settings. A module you expand while it's off shows its settings read-only. A module with nothing to switch off, such as Shape or Masking, shows an icon in place of the checkbox. Right-click a header to <a href="#copypaste">copy and paste</a> the module.</p>
 <p>Most effects share the same handful of settings at the top of their module, described once under <a href="#common">Common Effect Settings</a>. Each effect's section below lists only its own settings.</p>
 <p>All sizes and distances are in canvas units, and all angles are in degrees.</p>
 
@@ -371,25 +376,31 @@
 <table>
   <thead><tr><th>Field</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><span class="field">Corner Style</span></td><td><strong>Sharp</strong> (default) is a plain rectangle, and hides the radius controls since they don't apply. <strong>Rounded</strong> gives round corners that flow smoothly out of the straight edges. <strong>Octagonal</strong> cuts each corner off as a straight 45° chamfer. <strong>Squircle</strong> gives superellipse arcs, the continuous corner familiar from iOS and Figma, with Squareness setting how square they are.
+    <tr><td><span class="field">Corner Style</span></td><td><strong>Sharp</strong> (default) is a plain rectangle, and hides the radius controls since they don't apply. <strong>Rounded</strong> gives round corners that flow smoothly out of the straight edges. <strong>Octagonal</strong> cuts each corner off as a straight 45° chamfer. <strong>Squircle</strong> gives superellipse arcs, the continuous corner familiar from iOS and Figma, with Squareness setting how square they are. <strong>Per Corner</strong> lets each corner take its own style, for example a sci-fi panel with two chamfered and two rounded corners.
       <div class="demos">
         <div class="demo"><span class="sw sharp"></span><span class="cap">Sharp</span></div>
         <div class="demo"><span class="sw"></span><span class="cap">Rounded</span></div>
         <div class="demo"><span class="sw octagon"></span><span class="cap">Octagonal</span></div>
         <div class="demo"><span class="sw squircle"></span><span class="cap">Squircle</span></div>
+        <div class="demo"><span class="sw percorner"></span><span class="cap">Per Corner</span></div>
       </div></td></tr>
+    <tr><td><span class="field">Top Corners</span><br><span class="field">Bottom Corners</span></td><td>Per Corner only. The style of each corner: Rounded, Octagonal, Sharp or Squircle, left corner first. When you switch to Per Corner, four matching corners take the style the shape had, so nothing changes until you edit one. Corners you've set to different styles are kept. The radii still come from Border Mode.</td></tr>
     <tr><td><span class="field">Border Mode</span></td><td>How the corner radius is shared out. <strong>Uniform</strong> uses one radius for all four corners. <strong>Round</strong> auto-sizes it to half the short side, so squares become circles and long rectangles become pills. <strong>Free</strong> gives a separate radius per corner.
       <div class="demos">
         <div class="demo"><span class="sw"></span><span class="cap">Uniform</span></div>
         <div class="demo"><span class="sw circle"></span><span class="cap">Round</span></div>
         <div class="demo"><span class="sw free"></span><span class="cap">Free</span></div>
       </div></td></tr>
-    <tr><td><span class="field">Squareness</span></td><td>Squircle only. How square the corner arcs are, from 0 to 1. At 0 the arc is a plain circle, identical to Rounded; around 0.5 sits the familiar iOS and Figma look; 1 is a nearly square corner that still meets the edges smoothly. Animatable, and it blends smoothly between button states.</td></tr>
+    <tr><td><span class="field">Squareness</span></td><td>Squircle only. How square the corner arcs are, from 0 to 1. Under Per Corner, all Squircle corners share it. At 0 the arc is a plain circle, identical to Rounded; around 0.5 sits the familiar iOS and Figma look; 1 is a nearly square corner that still meets the edges smoothly. Animatable, and it blends smoothly between button states.</td></tr>
     <tr><td><span class="field">Corner Radius</span></td><td>The arc radius on Rounded and Squircle, or the chamfer size on Octagonal. Radii that would overlap along an edge scale down together, the same way CSS <code>border-radius</code> does.</td></tr>
   </tbody>
 </table>
-<p>Fill, outline, shadows, glow and bevel all follow the corner style, so the shape keeps one silhouette. Style and radii animate and can be overridden per button state. Transitions between Sharp, Rounded and Squircle morph the corners rather than popping, because squareness 0 is exactly the Rounded arc.</p>
-<p>Pick a style by looks. Sharp, Rounded and Octagonal all cost the same. Squircle costs a little more, mostly on the soft effects, and only on the shapes that use it. That difference never registers on PC or console, and on mobile ordinary squircle buttons and panels are fine. The case worth profiling is a whole screen of squircle panels each carrying a drop shadow.</p>
+<p>Fill, texture, outline, shadows, glow, bevel, background blur, soft masking and hit-testing all follow the corner style, per corner too, so the shape keeps one silhouette. Style and radii animate and can be overridden per button state. Transitions between Sharp, Rounded and Squircle morph the corners rather than popping, because squareness 0 is exactly the Rounded arc. Under Per Corner each corner transitions on its own, by the same rules.</p>
+<ul>
+  <li>A Per Corner shape where one corner is a Squircle in both states can't morph another corner between Rounded and Squircle, because all Squircle corners share one Squareness. That corner switches at the start of the transition instead.</li>
+  <li>From code, set <code>CornerStyle</code> to <code>CornerStyle.PerCorner</code>, then <code>CornerStyleTopLeft</code>, <code>CornerStyleTopRight</code>, <code>CornerStyleBottomRight</code> and <code>CornerStyleBottomLeft</code>.</li>
+</ul>
+<p>Pick a style by looks. Sharp, Rounded and Octagonal all cost the same. Squircle costs a little more, mostly on the soft effects, and only on the shapes that use it. That difference never registers on PC or console, and on mobile ordinary squircle buttons and panels are fine. The case worth profiling is a whole screen of squircle panels each carrying a drop shadow. Per Corner costs a little more than one shared style, and a little more than Squircle once a corner is a Squircle. If all four corners match, it costs the same as that one style.</p>
 
 <h3 id="skew">Skew</h3>
 <p>Turn the <strong>Skew</strong> module on to slant the shape like italic text. It's purely visual, so the RectTransform, layout and anchoring don't change, and every effect slants with it, still anti-aliased.</p>
@@ -439,7 +450,7 @@
 <p><em>Common settings:</em> Color Mode and Opacity. Fill has no blend mode of its own, since it's the bottom layer everything else composites over. Textures are a separate module, covered next.</p>
 
 <h3 id="texture">Texture</h3>
-<p>A sprite drawn on top of the Fill and clipped to the shape's corners. It has its own on/off switch, so you can use it with Fill off. With no sprite assigned it draws a plain white rect, which the tint turns into a flat colored layer.</p>
+<p>A sprite drawn on top of the Fill and clipped to the shape's corners, or used to cut the shape to the sprite's outline (see <a href="#texturecut">Cutting the Shape with the Sprite</a>). It has its own on/off switch, so you can use it with Fill off. With no sprite assigned it draws a plain white rect, which the tint turns into a flat colored layer.</p>
 <div class="demos">
   <div class="demo"><span class="sw box"><i></i></span><span class="cap">Sprite</span></div>
   <div class="demo"><span class="sw box"><i class="gray"></i></span><span class="cap">Grayscale</span></div>
@@ -449,6 +460,7 @@
 <table>
   <thead><tr><th>Field</th><th>What it does</th></tr></thead>
   <tbody>
+    <tr><td><span class="field">Mode</span></td><td><strong>Draw</strong> shows the sprite. <strong>Mask</strong> hides it and cuts the shape with its transparency. <strong>Draw + Mask</strong> does both.</td></tr>
     <tr><td><span class="field">Texture</span></td><td>The sprite to draw. Leave it empty to draw nothing.</td></tr>
     <tr><td><span class="field">Texture Fit</span></td><td>How the sprite fits the rect when the aspect ratios don't match. See the table below.</td></tr>
     <tr><td><span class="field">Pixels Per Unit Multiplier</span></td><td>Constant Size and Sliced only. Scales the tile, or the sliced borders, on screen. Matches <code>Image.pixelsPerUnitMultiplier</code>.</td></tr>
@@ -470,7 +482,19 @@
 </table>
 <p>Every fit works from the sprite's full authored size, including any transparent border, so artwork sitting off to one side keeps its intended aspect and position. A sprite packed into a trimmed Sprite Atlas is the exception: the border no longer exists there, so the fit uses the trimmed artwork. Set the sprite to <em>Mesh Type: Full Rect</em> if you need the border preserved in an atlas.</p>
 <p>Textures always render upright. They never shear with a skewed shape, though the silhouette still clips them. The tint gradient does follow the shape, so it stays aligned with the fill's gradient. <strong>Sliced</strong> is the one exception: a sliced frame slants with the shape, so its border stays on the edge it wraps.</p>
-<p>Every Texture field animates and can be overridden per state, so a state can swap the sprite, the fit, the tint or the opacity. <span class="field">Grayscale</span> is on or off rather than an amount, so it switches at the start of a state transition instead of fading across it, like <span class="field">Texture Fit</span> and the blend modes. The two fields below are the exception: they apply to the whole shape rather than per state, so you'll find them on the Normal tab only.</p>
+<p>Every Texture field animates and can be overridden per state, so a state can swap the sprite, the fit, the tint or the opacity. <span class="field">Grayscale</span> is on or off rather than an amount, so it switches at the start of a state transition instead of fading across it, like <span class="field">Texture Fit</span> and the blend modes. <span class="field">Mode</span> and the two following fields are the exception: they apply to the whole shape rather than per state, so you'll find them on the Normal tab only.</p>
+
+<h4 id="texturecut">Cutting the Shape with the Sprite</h4>
+<p>Set <span class="field">Mode</span> to <strong>Mask</strong> or <strong>Draw + Mask</strong> and the sprite's see-through parts cut holes in the shape. Use it to fill a character's silhouette with a gradient, frost a glass panel in the shape of a logo, or clip a list to a custom outline.</p>
+<p>The cut lands exactly where the sprite would draw, with every <span class="field">Texture Fit</span>, on upright and slanted shapes alike. It reaches:</p>
+<ul>
+  <li><strong>Fill</strong>, which keeps its own colors. Only the sprite's transparency counts.</li>
+  <li><strong>Background Blur</strong>.</li>
+  <li><strong>Children</strong>, when <a href="#masking">Masking</a> is set to <strong>Simple</strong> and the object has a <code>Mask</code> component. Children show where the sprite is at least half opaque.</li>
+  <li><strong>Clicks</strong>, which pass through the transparent parts. This needs <em>Read/Write</em> ticked in the sprite's import settings. Without it the whole shape catches clicks.</li>
+</ul>
+<p>For outline, shadows, glow and bevel that follow the cut, tick <span class="field">Use Texture Outline for Effects</span>, below.</p>
+<div class="callout note"><span class="tag">Limits</span><strong>Soft</strong> masking clips children to the shape, not to the sprite. With <strong>Aspect Fit</strong>, the fill shrinks to the fitted picture, so a fill gradient runs across the picture rather than the whole shape. A cut fill batches only with fills cut by the same sprite, like an <code>Image</code> with its own sprite.</div>
 
 <h4>Effects That Follow the Picture</h4>
 <p>Cut-out artwork, an icon, a character or a logo on a see-through background, usually wants its shadow and its outline around the picture, not around the rect it sits in. Tick <span class="field">Use Texture Outline for Effects</span> and they do.</p>
@@ -482,7 +506,7 @@
   </tbody>
 </table>
 <p>Every effect keeps all of its settings. Width, Placement, Radius, Distance, Spread, colors and blend modes all behave exactly as they do on a plain shape.</p>
-<p>The tick appears once you assign a sprite, and it turns itself on the first time you assign one with a see-through background to a shape that has no Fill. Turn it off any time; it stays off after that.</p>
+<p>The tick appears once you assign a sprite, and it turns itself on the first time you assign one with a see-through background to a shape that has no Fill, or whose Fill the sprite cuts. Turn it off any time; it stays off after that.</p>
 <p>Following works with <strong>Sliced</strong> too. There the traced outline depends on the panel's size, not on the sprite alone, so panels of the same size share it and each different size costs a little memory of its own.</p>
 <div class="callout note"><span class="tag">Two limits</span>Following isn't available on a slanted shape, or with <strong>Constant Size</strong>, where the sprite tiles and there's no single outline to follow. The tick is hidden in both cases.</div>
 
@@ -538,6 +562,21 @@
     <tr><td><span class="field">Axis</span></td><td>-1 to 1. Limits the glow to one axis: toward <strong>X</strong> only left and right, toward <strong>Y</strong> only above and below.</td></tr>
   </tbody>
 </table>
+
+<h3 id="edgesoftness">Edge Softness</h3>
+<p>Feathers the shape's outer edge so it fades out softly instead of ending sharp. Use it for a soft, holographic look, or to calm a hard edge on a scaled or world-space canvas.</p>
+<div class="demos">
+  <div class="demo"><span class="sw edgesoft"></span><span class="cap">Edge Softness</span></div>
+</div>
+<table>
+  <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="field">Width</span></td><td>How wide the soft edge is, in canvas units. Half of it fades inside the edge and half outside, so the shape keeps its size.</td></tr>
+  </tbody>
+</table>
+<p>Fill, Texture and Background Blur fade together, and the other effects follow the soft edge. Outline does not: give it its own <span class="field">Softness</span> if it should match.</p>
+<p>Width is in canvas units, so the softness scales with the shape and looks the same on a world-space panel at any distance. Sharp corners round off inside the fade, the way a blur rounds them.</p>
+<div class="callout note"><span class="tag">Note</span>A shape with Edge Softness on stops batching with other shapes: each of its effects adds a draw call and costs a little more to draw. Shapes with it off pay nothing.</div>
 
 <h3 id="outline">Outline</h3>
 <p>A stroke on the shape's edge.</p>
@@ -630,8 +669,8 @@
   <thead><tr><th>Mode</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td><strong>None</strong></td><td>No masking.</td></tr>
-    <tr><td><strong>Simple</strong></td><td>Hard-edged clipping through Unity's own <code>Mask</code> component. Add that component to the same GameObject.</td></tr>
-    <tr><td><strong>Soft</strong></td><td>Smooth-edged clipping, and any side can fade out. Replaces <code>Mask</code> and <code>RectMask2D</code>, so remove those from the object first.</td></tr>
+    <tr><td><strong>Simple</strong></td><td>Hard-edged clipping through Unity's own <code>Mask</code> component. Add that component to the same GameObject. Also clips children to a sprite that <a href="#texturecut">cuts the shape</a>.</td></tr>
+    <tr><td><strong>Soft</strong></td><td>Smooth-edged clipping, and any side can fade out. Replaces <code>Mask</code> and <code>RectMask2D</code>, so remove those from the object first. Clips to the shape only, never to a sprite that cuts it.</td></tr>
   </tbody>
 </table>
 <div class="callout tip"><span class="tag">Which to use?</span><strong>Soft</strong> looks better and covers the usual case: a scrolling list or panel of Images, UI Shapes and text. You can have as many Soft masks on screen as you like. Pick <strong>Simple</strong> for a <strong>mask inside another mask</strong>, a <strong>rotated</strong> mask, children with <strong>custom materials</strong> or third-party graphics, or TMP text that needs bevel, glow, lighting or a textured face while clipped.</div>
@@ -673,7 +712,7 @@
     <tr><td><strong>Off</strong></td><td>Inert, purely decorative.</td></tr>
   </tbody>
 </table>
-<p>Hit-testing matches the shape you see, not its bounding rectangle. Rounded, squircle and octagonal corners, slant and taper are all accounted for, so a click just outside a corner falls through to whatever's behind. Drop shadow and glow aren't clickable.</p>
+<p>Hit-testing matches the shape you see, not its bounding rectangle. Rounded, squircle and octagonal corners, slant and taper are all accounted for, so a click just outside a corner falls through to whatever's behind. When a sprite <a href="#texturecut">cuts the shape</a>, clicks also pass through its transparent parts. Drop shadow and glow aren't clickable.</p>
 <p>What the shape draws decides whether it catches clicks. <strong>Fill</strong>, <strong>Texture</strong> and <strong>Background Blur</strong> cover the shape's area, so any one of them makes it catch clicks, the way an Image does.</p>
 <p><strong>Outline</strong>, <strong>Inner Shadow</strong> and <strong>Bevel</strong> only draw near the edges, so on their own they catch nothing: a frame or a highlight drawn over your interface never blocks the controls underneath. A shape with a <strong>Selectable</strong> is the exception. A control has to be clickable everywhere it is shown, so it catches clicks whatever it draws, even when that is only an outline or a look that appears on hover.</p>
 <p>This applies to the shape itself only. Children keep their own pointer behavior, so turning <strong>Raycast Target</strong> off makes the shape click-through without affecting anything parented under it.</p>
@@ -759,7 +798,7 @@
 <p>The green box at the foot of the module plays the transition without entering play mode. Pick the state to come <strong>from</strong>, then press the play button. The shape holds that state for half a second, then fades into the tab you are on, at the speed and easing that tab uses.</p>
 
 <h3 id="transform">Transform</h3>
-<p>The <strong>Transform</strong> module lets a state move, turn and resize the shape, so a button can sink a little when pressed or grow under the pointer. It appears once a Selectable is assigned.</p>
+<p>The <strong>Transform</strong> module lets a state move, turn and resize the shape, so a button can sink a little when pressed or grow under the pointer. It appears once a Selectable is assigned, or <a href="#customstates">Custom States</a> are on.</p>
 <table>
   <thead><tr><th>Property</th><th>What it does</th></tr></thead>
   <tbody>
@@ -811,7 +850,7 @@
 <p>Press <strong>Preview</strong> at the foot of the module to hear the clip with its volume and pitch, and press it again to hear the randomization.</p>
 
 <h3 id="text">Text Transitions</h3>
-<p>When a button inverts its fill on hover, its label often needs to change with it to stay readable. <strong>Text Transitions</strong> applies the shape's states to the TextMeshPro labels on it and beneath it. It sits at the bottom of the inspector, once a Selectable is assigned.</p>
+<p>When a button inverts its fill on hover, its label often needs to change with it to stay readable. <strong>Text Transitions</strong> applies the shape's states to the TextMeshPro labels on it and beneath it. It sits at the bottom of the inspector, once a Selectable is assigned or a <a href="#customstates">custom state</a> exists.</p>
 <p>Each label gets its own module there, appearing and disappearing as you add and remove labels.</p>
 <table>
   <thead><tr><th>Property</th><th>What it does</th></tr></thead>
@@ -827,6 +866,56 @@
 <p>Color, font style and spacing are the label's actual values: a state sets what the label is, and the Normal tab shows what it already holds. Offset, Rotation and Scale work like the shape's own <a href="#transform">Transform</a> settings instead, as changes on top of the label's Rect Transform, so you can still move or lay the label out afterwards and every state keeps working.</p>
 <p>Text Color, Offset, Rotation and Scale <strong>cross-fade</strong> with the shape. Font Style and Spacing snap instead, because changing either makes the label lay itself out again, which is fine once per state change but too expensive every frame of a fade.</p>
 
+<h3 id="customstates">Custom States</h3>
+<p>Use <strong>Custom States</strong> when a shape needs looks that no button press decides: a health bar that turns red, a slot that shows it is selected, an icon that flashes an alert. You name the states, style each one on its own tab, and switch between them from your script.</p>
+<p>Custom States work only on a shape with no <strong>Selectable</strong>. While one is assigned, the module has no checkbox and names the control that switches the states instead.</p>
+
+<h4>Setting Up Custom States</h4>
+<ol>
+  <li>Tick the checkbox in the <strong>Custom States</strong> header, the last module in the inspector.</li>
+  <li>Click <strong>+</strong> to add a state, and type its name in the list. Each state gets a tab at the top, next to <strong>Normal</strong>.</li>
+  <li>On a state's tab, tick the checkbox next to any property to change it there, the same way as on a <a href="#states">Selectable state</a>.</li>
+  <li>In your script, call <code>SetState("Name")</code> on the shape.</li>
+</ol>
+<pre><code>var shape = GetComponent&lt;UIShape&gt;();
+shape.SetState("Damaged");    // fades into the Damaged look
+shape.ResetState();           // fades back to Normal</code></pre>
+<p>Each state can use everything a Selectable state can: every look module, <a href="#transitions">Transition</a>, <a href="#transform">Transform</a>, <a href="#events">Events</a>, <a href="#sound">Sound</a>, a <a href="#styles">style asset</a> and <a href="#text">Text Transitions</a>. The selected tab previews the state in the editor, and the transition player plays the fade into it.</p>
+
+<h4>Switching States from Script</h4>
+<table>
+  <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>SetState(string name)</code></td><td>Switches to the state with this name.</td></tr>
+    <tr><td><code>SetState(int index)</code></td><td>Switches to the state at this position in the list. 0 is the first state, -1 is Normal.</td></tr>
+    <tr><td><code>ResetState()</code></td><td>Goes back to Normal.</td></tr>
+    <tr><td><code>NextState()</code>, <code>PrevState()</code></td><td>Steps to the next or previous tab, Normal included. Stays where it is at either end.</td></tr>
+    <tr><td><code>NextStateWrap()</code>, <code>PrevStateWrap()</code></td><td>The same, but after the last state comes Normal, and before Normal comes the last state.</td></tr>
+  </tbody>
+</table>
+<p>Every method has a second form that takes options. Combine them with <code>|</code>:</p>
+<pre><code>shape.SetState("Damaged", StateSwitch.Instant | StateSwitch.NoSound);</code></pre>
+<table>
+  <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Instant</strong></td><td>Shows the state at once, with no fade.</td></tr>
+    <tr><td><strong>NoSound</strong></td><td>Plays no sound.</td></tr>
+    <tr><td><strong>NoEvents</strong></td><td>Calls no <strong>On Enter</strong> or <strong>On Exit</strong> events.</td></tr>
+  </tbody>
+</table>
+<p>The forms without options also appear in a Button's <strong>On Click</strong> list, so a button can switch states with no script. <code>SetState</code> shows a field for the name or the index there.</p>
+<p>To read where the shape is, use <code>CurrentCustomStateName</code> (<code>null</code> on Normal) or <code>CurrentCustomState</code> (the index, -1 on Normal). <code>CustomStateCount</code> and <code>FindCustomState(name)</code> help when you build a state's name or index at runtime.</p>
+
+<h4>Good to Know</h4>
+<ul>
+  <li><code>SetState</code> changes only the shape you call it on. To switch a group of shapes together, call it on each one.</li>
+  <li>States switch in play mode only. In the editor, use the tabs.</li>
+  <li>A shape that you disable keeps its state. When you enable it again, it shows that state at once, with no fade, sound or events.</li>
+  <li>A call does nothing on a shape with a Selectable, or with the module switched off. The editor and development builds log a warning, once per shape.</li>
+  <li>Switching the module off keeps the states and everything set on them, so you can switch it back on later.</li>
+  <li>The state tabs show for several selected shapes only when all of them have the same states in the same order. Edit the list on one shape at a time.</li>
+</ul>
+
 <h2 class="part" id="advanced"><span class="num">Part 4</span>Advanced</h2>
 <h3 id="styles">Reusable Styles</h3>
 <p>Any tab, Normal or a state, can save its settings as a <strong>style asset</strong> and load them onto other shapes. The <strong>Style</strong> field at the top of each tab is the picker.</p>
@@ -840,6 +929,26 @@
 <p>A style saved from <strong>Normal</strong> is a complete look, so loading it onto a state tab overrides every property there. A style saved from a <strong>state</strong> tab stores only that state's overrides. Load it onto another button and it changes just those properties, leaving the rest to follow that button's own Normal. That's what makes one shared hover or pressed style work across buttons that look nothing alike.</p>
 <p>A style carries the look only. Its <a href="#transitions">Transition</a> settings and a state's Offset, Rotation and Scale stay on the shape they were authored on, so a shared hover style never drags one button's timing or its nudge onto another.</p>
 <p>Styles are an authoring tool. The link between a shape and its style is an editor one, so it costs nothing in a build and deleting a style asset never breaks a shape. To swap looks at runtime, keep a reference to the asset and call <code>shape.ApplyStyle(asset)</code>, which copies its settings across without changing the asset.</p>
+
+<h3 id="copypaste">Copy and Paste</h3>
+<p>To reuse a state or a module on another tab or another shape, right-click it and pick a Copy item. Then right-click where it goes and pick <strong>Paste</strong>.</p>
+<table>
+  <thead><tr><th>Right-click</th><th>Copy</th><th>Copy Overrides</th></tr></thead>
+  <tbody>
+    <tr><td>A state tab at the top</td><td><strong>Copy State</strong>: the whole state, with its Transition, Transform, Sound, Events and Text Transitions.</td><td><strong>Copy State Overrides</strong>: only the ticked properties, plus Sound and Events if they are on.</td></tr>
+    <tr><td>A state tab under Text Transitions</td><td><strong>Copy State</strong>: every label this state changes.</td><td><strong>Copy State Overrides</strong>: only the ticked label settings.</td></tr>
+    <tr><td>A module header</td><td><strong>Copy</strong>: all of the module's settings.</td><td><strong>Copy Overrides</strong>: only the ticked ones.</td></tr>
+    <tr><td>A label's header</td><td><strong>Copy</strong>: all of the label's settings.</td><td><strong>Copy Overrides</strong>: only the ticked ones.</td></tr>
+  </tbody>
+</table>
+<p>Normal has no overrides, so on the Normal tab the menus offer Copy only.</p>
+<p><strong>Paste</strong> writes exactly what you copied and ticks it on the target tab. Everything you didn't copy keeps its value. Copy State takes the state as it looks, so a paste overrides every property on the target. To carry over only what a state changes, use Copy State Overrides.</p>
+<ul>
+  <li>A module header pastes only its own settings, from a copied module or from a copied state.</li>
+  <li>On another shape, labels are matched by their GameObject name, and labels with no match are skipped. A paste on a label's header always writes to that label.</li>
+  <li>Progress and Masking are not per state, so you paste them on the Normal tab.</li>
+  <li>With several shapes selected, Paste writes to all of them.</li>
+</ul>
 
 <h3 id="animation">Animation &amp; Scripting</h3>
 <p>Every setting is a plain serialized field, so the <strong>Animator</strong> can drive it directly: corner radius, colors, shadow distance, anything. Animated values sit <em>under</em> state overrides, so animation drives the base look and states override on top.</p>
@@ -865,6 +974,7 @@ shape.GetStateExit(VisualState.Highlighted).AddListener(HideTooltip);
 // a Toggle's checked states take the second argument
 shape.GetStateEnter(VisualState.Normal, isOn: true).AddListener(OnChecked);</code></pre>
 <p>Both hand back the same <code>UnityEvent</code> the inspector fills, and asking for one switches the module on. <code>CurrentState</code> reads the state the shape is in right now.</p>
+<p>For a <a href="#customstates">custom state</a>, pass its name: <code>shape.GetStateEnter("Damaged")</code>. <code>GetStateExit</code> and <code>GetStateSound</code> take a name the same way, and give back <code>null</code> when no state has that name.</p>
 
 <h4>Cost of Setting Properties</h4>
 <p>Two things are free, so you can write the straightforward code:</p>
@@ -874,7 +984,7 @@ shape.GetStateEnter(VisualState.Normal, isOn: true).AddListener(OnChecked);</cod
 </ul>
 
 <h3 id="performance">Performance &amp; Platforms</h3>
-<p>Each enabled effect draws one quad in a single pass, and effects of the same kind batch together across the whole canvas. However many shapes a canvas holds, it costs at most one draw call per kind of effect in use. There are no blur passes, no render textures and no per-frame memory churn.</p>
+<p>Each enabled effect draws one quad in a single pass, and effects of the same kind batch together across the whole canvas. However many shapes a canvas holds, it costs at most one draw call per kind of effect in use, plus one per effect on each shape with <a href="#edgesoftness">Edge Softness</a> on. There are no blur passes, no render textures and no per-frame memory churn.</p>
 
 <h4>PC and Console</h4>
 <p><strong>On PC, Mac, PlayStation and Xbox, UI Shapes is not a budget item.</strong> Every effect is too cheap to time reliably there, and that holds when you stack effects on a shape or fill a screen with shapes. Even Background Blur, the one effect worth thinking about on mobile, disappears into the noise at every quality setting.</p>
