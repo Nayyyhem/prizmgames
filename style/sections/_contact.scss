@@ -1,8 +1,9 @@
 #contact {
+  background-color: $section-gradient-start;
   background-image: linear-gradient(
     135deg,
-    $primary-color 0%,
-    $secondary-color 100%
+    $section-gradient-start 0%,
+    $section-gradient-end 100%
   );
   -webkit-clip-path: polygon(0 15rem, 100% 0, 100% 100%, 0 100%);
   clip-path: polygon(0 15rem, 100% 0, 100% 100%, 0 100%);

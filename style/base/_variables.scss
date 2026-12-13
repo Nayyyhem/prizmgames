@@ -1,6 +1,11 @@
 // COLORS
 $primary-color: #36d1dc;
 $secondary-color: #5b86e5;
+
+// Darker gradient for the full-width colored sections (Games, Contact),
+// so white text keeps at least 4.5:1 contrast.
+$section-gradient-start: #167980;
+$section-gradient-end: #1c4cb4;
 $font-family: "Montserrat", sans-serif;
 
 $light-white: #e5e5e5;

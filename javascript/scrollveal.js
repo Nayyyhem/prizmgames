@@ -6,26 +6,10 @@ const defaultProps = {
   desktop: true,
   mobile: true,
 };
-// Hero Section
-ScrollReveal().reveal(".hero-title", {
+// Header logo
+ScrollReveal().reveal(".site-header", {
   ...defaultProps,
-  delay: 500,
-  origin: window.innerWidth > 768 ? "left" : "bottom",
-});
-ScrollReveal().reveal(".name", {
-  ...defaultProps,
-  distance: "0px",
-  delay: 700,
-  scale: 0,
-});
-ScrollReveal().reveal(".hero-cta", {
-  ...defaultProps,
-  delay: 1200,
-  origin: window.innerWidth > 768 ? "left" : "bottom",
-});
-ScrollReveal().reveal(".scroll-down-link", {
-  ...defaultProps,
-  delay: 2000,
+  delay: 200,
   origin: "top",
 });
 
